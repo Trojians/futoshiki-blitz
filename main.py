@@ -286,7 +286,7 @@ def main():
     if not names:
         sys.stderr.write("no batch file mounted in %s\n" % in_dir)
         return 2
-    name = sorted(names)[0]
+    name = names[0] if len(names) == 1 else sorted(names)[0]
     with open(os.path.join(in_dir, name), "rb") as fh:
         data = fh.read()
     answer = solve(data)
